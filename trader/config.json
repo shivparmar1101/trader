@@ -1,0 +1,19 @@
+{
+  "market": "nse",
+  "broker": "angel",
+  "no_entries_before": "09:45",
+  "no_entries_after": "12:30",
+  "flat_by": "15:15",
+  "min_reward_risk": 1.0,
+  "budget": 20000,
+  "cash_buffer_pct": 5,
+  "max_position_pct": 95,
+  "max_order_usd": 19000,
+  "min_order_usd": 300,
+  "max_loss_per_trade_usd": 800,
+  "max_daily_loss_usd": 800,
+  "max_trades_per_day": 1,
+  "max_orders_per_day": 3,
+  "paper": true,
+  "sec_user_agent": ""
+}

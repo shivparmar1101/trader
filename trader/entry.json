@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "^NSEI",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-10-29",
+  "status": "triggered",
+  "time": "9:55 AM",
+  "bar_start": "09:50",
+  "bar_index": 7,
+  "price": 22758.8,
+  "level": 22745.7,
+  "interval": "5m",
+  "opening_range": {
+    "high": 22745.7,
+    "low": 22656.85,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-10-29T04:25:02Z",
+  "reason": "the 9:50 bar closed above the range high"
+}

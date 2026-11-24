@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-10-29T05:59:12Z",
+  "source": "yahoo",
+  "note": "Delayed quotes for alerts and sizing checks. Your broker's price is the one that fills. detail.fetched is when each price was read.",
+  "prices": {
+    "^NSEI": 22814.05,
+    "^NSEBANK": 54296.4,
+    "^BSESN": 73730.94
+  },
+  "detail": {
+    "^NSEI": {
+      "prev_close": 22698.85,
+      "time": "2026-10-29T04:51:14Z",
+      "source": "yahoo",
+      "fetched": "2026-10-29T04:51:15Z"
+    },
+    "^NSEBANK": {
+      "prev_close": 54366.7,
+      "time": "2026-10-28T07:42:15Z",
+      "source": "yahoo",
+      "fetched": "2026-10-28T07:42:14Z"
+    },
+    "^BSESN": {
+      "prev_close": 73246.03,
+      "time": "2026-10-29T05:44:11Z",
+      "source": "yahoo",
+      "fetched": "2026-10-29T05:59:12Z"
+    }
+  }
+}

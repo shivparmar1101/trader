@@ -1,0 +1,6 @@
+# credentials - never commit
+trader/state/angel.env
+*.env
+logs/
+__pycache__/
+*.pyc
