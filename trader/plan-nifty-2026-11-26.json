@@ -1,0 +1,29 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "^NSEI",
+  "side": "buy",
+  "date": "2026-11-26",
+  "market": "nse",
+  "setup": "orb",
+  "entry": 25906.2,
+  "entry_time": "10:30 AM",
+  "entry_bar": 14,
+  "interval": "5m",
+  "opening_range": {
+    "high": 25876.0,
+    "low": 25768.65,
+    "minutes": 15
+  },
+  "stop": 25822.32,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 26073.96,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 83.88,
+  "reward_risk": 2.0,
+  "flat_by": "15:15",
+  "stop_detail": "(25,876.00 + 25,768.65) / 2 = 25822.325, rounded down",
+  "created_at": "2026-11-26T05:01:02Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it. Addendum 26-Nov (full text in trader/tomorrow.md): (1) the morning scan runs before 09:15 and no entry is considered until it is done; (2) any news against the position means exit immediately, never wait for the stop; (3) protect the stop by refusing bad entries - the stop is never moved further away, never deleted, never widened. trader/alerts.json now rings nifty-adverse and banknifty-adverse once a day at 0.5 pct down from the previous close."
+}

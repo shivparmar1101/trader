@@ -75,6 +75,14 @@ trader/
 - GTT stop + target at entry: stop = opening-range midpoint, target = 2R. One trade a day.
 - Index options only, long only, expiries listed in the plan.
 - Max-pain check before a CE: no call if max pain is 100+ below spot.
+- **The scan runs in the morning**, before 09:15. No entry is considered until today's
+  `trader-scanner` scan and `trader-news` check are done.
+- **News against the position = immediate exit.** Do not wait for the stop. Backstop:
+  `trader/alerts.json` rings `nifty-adverse` / `banknifty-adverse` once a day at 0.5% down
+  from the previous close.
+- **Protect the stop by refusing bad entries, never by moving the stop.** A stop is never
+  widened, never deleted. No rule can guarantee a stop will not be hit; what is guaranteed is
+  that the loss is sized before entry and never made bigger.
 
 ## Orders: three gates, every time
 

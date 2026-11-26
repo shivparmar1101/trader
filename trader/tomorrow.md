@@ -1,20 +1,101 @@
-# Kal plan — Wed 25 Nov 2026 (NSE reopens)
+# Kal plan — Fri 27 Nov 2026 (NSE open; US shut for Thanksgiving)
 
-> **Tue 24 Nov 2026 = NSE/BSE holiday**: Prakash Gurpurb Sri Guru Nanak Dev (Guru Nanak Jayanti).
-> Next holiday: Fri 25 Dec 2026 (Christmas).
+> Archived: `tomorrow-2026-11-25.md` (Wed 25 Nov plan).
+> Next NSE holiday: **Fri 25 Dec 2026** (Christmas).
+
+---
+
+## Thu 26 Nov — what happened (read this before you trade)
+
+Both ORB entries triggered and **both stopped out**, in the same shape on both indices:
+breakout → straight back inside the opening range.
+
+| | NIFTY | BANKNIFTY |
+|---|---|---|
+| OR (09:15–09:30) | 25,768.65 – 25,876.00 | 63,473.95 – 63,893.90 |
+| entry | 25,906.20 (10:25 bar, 10:30) | 63,913.60 (10:20 bar) |
+| day high | 25,974.95 @ 10:55 (+68 pts) | 64,104.75 @ 10:50 (+191 pts) |
+| stop = OR midpoint | 25,822.32 — hit **13:35** → **−83.88 pts (−1R)** | 63,683.92 — hit **13:30** → **−229.68 pts (−1R)** |
+| low after the stop | 25,771.20 @ 13:55 — **2.5 pts above the OR low** | 63,333.45 @ 14:00 — **broke the OR low** |
+| close | 25,884.50 (+0.25%) | 63,535.30 (−0.26%) |
+
+**Why it faded — the part that matters for tomorrow:**
+
+- Both indices topped at **10:50–10:55** and reversed together → index-wide, not stock-specific.
+- The reversal sat exactly in the **25,950–26,000 hurdle** the pre-market notes had marked.
+  Nifty tagged 25,974.95 and gave the whole move back.
+- **11:00–11:20 news flip**: Brent crossed **$95** (Houthi attack on a Saudi refinery), Indian
+  bonds tumbled, RBI flagged food-inflation risk ahead of the 4 Dec policy, rupee fell to 92.40.
+  That is precisely when the slide started.
+- **US shut for Thanksgiving** → no global tailwind, thin tape.
+- After Wednesday's +470 pt (+1.85%) recovery, profit booking was already loaded up.
+- The US Section-301 proposal (17% on India) kept a lid on it.
+- It was **not** expiry day: NIFTY's 24 Nov expiry settled Mon 23 Nov, next is **Tue 1 Dec**.
+
+---
+
+## Rules added Thu 26 Nov (from [REDACTED]) — follow every session
+
+### 1. The scan runs in the morning — that is the whole point
+
+- Run the scan **before 09:15**, in the pre-open slot (**~08:45–09:10**). Never later, never
+  after the open.
+- Order: `trader-scanner` (daily scan → `trader/watchlist.json`) → `trader-news` on the hits →
+  then and only then arm `trader-entry` on `^NSEI` and `^NSEBANK`.
+- **No entry is considered until today's scan and news check are done.**
+- Every one of the context points from Thu 26 (the 11:00 oil/RBI flip, the 25,950–26,000 band,
+  Nifty vs BankNifty divergence, thin holiday tape in the US) is checked in that same morning
+  pass — written down before the bell, not remembered mid-trade.
+
+### 2. News against us = immediate exit, no waiting
+
+- **Any** news against the position — oil spike, RBI/inflation, tariff talk, rupee slide,
+  global risk-off, an index-wide reversal — → **exit right then**.
+- Do not wait for the stop. Do not wait for a better price. Do not wait for the next bar.
+- When it happens, the agent says it directly and plainly: **"Exit now"** + the reason, one line.
+- **Automated backstop** (already in `trader/alerts.json`, needs no setup each morning):
+  - `nifty-adverse` — rings once a day when `^NSEI` is **0.5% down** from the previous close.
+  - `banknifty-adverse` — same for `^NSEBANK`.
+  - When either rings: run `/trader-news` on that index and act. `pct` is one number — change
+    it in `trader/alerts.json` if 0.5% is too wide or too tight.
+- The alert is a backstop, never the rule. The rule is: **you exit on the news itself.**
+
+### 3. Protecting the stop — the main point
+
+The goal is **fewer bad entries**, not a smaller loss on a bad one.
+
+- **A stop is never moved further away, never deleted, never quietly widened.** The target is
+  never pulled closer to "make it work". This is the one rule that protects the account, and it
+  is absolute.
+- Trade only the **first ORB**, only inside the window (**09:45–12:30**). No 2nd, 3rd or lunch
+  attempts.
+- **Skip the session** when any of these is true:
+  - the trigger would land **inside a known resistance band** instead of through it
+    (Thu 26 Nov: 25,950–26,000 — Nifty tagged it at 25,974.95 and reversed);
+  - NIFTY and BANKNIFTY **diverge** (Thu: Nifty +0.25%, BankNifty −0.26%);
+  - the move is being driven by a **headline** (crude, RBI, tariff) rather than by breadth;
+  - there is **no follow-through in the first 2 bars** after the break — the fade starts then.
+- The honest part: **no rule can promise a stop will never be hit.** Anyone promising that is
+  selling something. What we can promise is that the loss is small, known before entry, already
+  sized inside `max_loss_per_trade_usd`, and **never moved**. A −1R day is the cost of the trade,
+  not a failure.
+
+---
 
 ## Account / broker — Angel One SmartAPI connected ✅
 
-- Connected Tue 24 Nov: client **[REDACTED]**. Login needs **password + TOTP**
+- Client **[REDACTED]**. Login needs **password + TOTP**
   (the SDK's TOTP-only route is dead: `loginByPassword` is the working one).
 - Credentials: `trader/state/angel.env` — gitignored, never in chat.
-  (`ANGEL_CLIENT_CODE`, `ANGEL_API_KEY`, `ANGEL_PASSWORD`, `ANGEL_TOTP_SECRET`; `ANGEL_SECRET_KEY` not issued by Angel.)
+  (`ANGEL_CLIENT_CODE`, `ANGEL_API_KEY`, `ANGEL_PASSWORD`, `ANGEL_TOTP_SECRET`;
+  `ANGEL_SECRET_KEY` not issued by Angel.)
 - Test: `python trader/angel.py whoami` → LOGIN OK + funds. Also `positions`, `orderbook`.
 - Order: `python trader/angel.py place --file trader/angel-order.json --live`
   — refuses unless trader-risk PASS today + your recorded yes today (+ the Allow-once card).
-- **Cash ₹0 right now → ADD ₹20,000 before 09:15.**
+- **Cash ₹0 as of Tue 24 Nov → ADD ₹20,000 before 09:15.** (re-check: not confirmed since)
 
 ### Limits (config, already sized for 20k)
+
 budget **20,000** · max order **19,000** · min order 300 · **max loss/trade 800** ·
 **daily loss 800** · **1 trade/day** · max 3 orders/day · entries **09:45–12:30** ·
 flat **15:15** · `paper: true` (Angel has no paper → a real order needs `--live`).
@@ -23,54 +104,54 @@ flat **15:15** · `paper: true` (Angel has no paper → a real order needs `--li
 - Nifty 1 lot ≈ 65 × ₹150–250 premium = **₹10k–16k** → inside the 19,000 cap.
 - ₹800 max loss ÷ 65 = **₹12** premium stop (Nifty) · ÷ 30 = **₹27** (BankNifty) → tight. **Raise?**
 
-## Market context (last bar: Mon 23 Nov close; Tue was a holiday)
+## Market context (last: Thu 26 Nov close)
 
 | | NIFTY | BANKNIFTY |
 |---|---|---|
-| close | **25,349.65** (−1.75%) | **62,585.35** (−3.17%) |
-| 20-day | **+12.17%** | **+15.29%** |
-| vs MA20 | +4.42% | +7.31% |
-| vs 20d high | −1.78% (high 25,808.80) | −3.24% (high 64,680.80) |
-| RSI14 | 66.9 | 67.7 |
-| ATR14 | 372 pts | 1,231 pts |
+| close | **25,884.50** (+0.25%) | **63,535.30** (−0.26%) |
+| day range | 25,733.50 – 25,974.95 | 63,332.30 – 64,104.75 |
+| shape | up early, faded from 11:00, bounced into close | same, weaker — closed red |
 
-Trend up over 20 days, then **one sharp red session** on 23 Nov on above-average volume →
-pullback in progress. Both indices still above the 20-day average.
+Watch band: **25,950–26,000** overhead on Nifty (the exact rejection zone), support at the
+25,768 OR low and then 25,650. BankNifty overhead 64,000–64,500, support 63,000.
 
-## Expiries (old plan said "Nifty 3-Nov / BankNifty 23-Nov" — both expired)
+## Expiries
 
 Rule: NSE index expiry = **Tuesday**; if Tuesday is a trading holiday, expiry moves to the
 **previous trading day**.
 
 - **NIFTY weekly → Tue 1 Dec 2026** (the 24 Nov expiry closed on Mon 23 Nov).
-- **BANKNIFTY monthly → 29 Dec 2026** (the 23 Nov monthly closed on Mon 23 Nov; BankNifty has no weeklies).
+- **BANKNIFTY monthly → 29 Dec 2026** (BankNifty has no weeklies).
 - Confirm both on the NSE option chain before buying.
 
-## Trade rules (unchanged shape: index options, LONG only, first ORB)
+## Trade rules (index options, LONG only, first ORB)
 
 1. Opening range = **9:15–9:30** (three 5-min bars). The **first** bar that CLOSES above the
    range high after 09:45 is the entry. No 2nd, 3rd or lunch attempts.
 2. GTT stop + target placed at entry: stop = OR midpoint, target = 2R. Flat 15:15. **1 trade/day.**
-3. BankNifty longs only above **62,000** (the old 54,000 was stale; spot 62,585). ← confirm this level
+3. BankNifty longs only above **62,000**. ← confirm this level
 4. Max-pain check: no CE if max pain sits 100+ below spot (needs fresh NSE cookies).
 5. Expiries: see above.
 
 ## Schedule (all IST)
 
 | ~08:45 | `python trader/angel.py whoami` → must show **₹20,000** cash |
+| ~08:45 | **the morning scan**: `trader-scanner` → `trader-news` → then arm `trader-entry` |
 | ~09:00 | overnight news: US close, GIFT Nifty, crude, USDINR |
-| 09:15 | NSE opens → arm the ORB: `entry.py check ^NSEI` + `entry.py check ^NSEBANK` |
+| 09:15 | NSE opens → `entry.py check ^NSEI` + `entry.py check ^NSEBANK` |
 | 09:15 | refresh NSE cookies (`premium_watch.py` needs them) |
 | 09:45–12:30 | entry window |
 | on trigger | `/trader-exit` → `/trader-budget` → `/trader-risk` → **your yes** → `angel.py place ... --live` → premium watch (25s) |
-| 15:15 | flat |
+| any time | adverse news → **exit now**, say the reason out loud |
+| 15:15 | flat, no exceptions |
 
 ## Open decisions — answer before 09:15
 
-1. **₹20,000 in Angel?** (it shows ₹0 now)
+1. **₹20,000 in Angel?** (it showed ₹0 on Tue 24 Nov)
 2. **Max loss ₹800 → raise to ₹1,500?** (800 = ₹12 stop on a Nifty lot, very tight)
 3. **BankNifty level 62,000** ok?
 4. `paper: true` stays until the first order — Angel has no paper account, every order is real.
+5. **`pct` for the adverse alerts** — 0.5% down, or tighter?
 
 ## Safety (never skip)
 

@@ -1,3 +1,6 @@
 {
-  "rules": []
+  "rules": [
+    {"id": "nifty-adverse", "symbol": "^NSEI", "type": "pct_move", "pct": 0.5, "direction": "down", "note": "adverse move: run /trader-news on ^NSEI and consider exiting now"},
+    {"id": "banknifty-adverse", "symbol": "^NSEBANK", "type": "pct_move", "pct": 0.5, "direction": "down", "note": "adverse move: run /trader-news on ^NSEBANK and consider exiting now"}
+  ]
 }
