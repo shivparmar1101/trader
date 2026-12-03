@@ -35,7 +35,7 @@ breakout → straight back inside the opening range.
 
 ---
 
-## Rules added Thu 26 Nov (from [REDACTED]) — follow every session
+## Rules added Thu 26 Nov (owner's rules — kept in local notes) — follow every session
 
 ### 1. The scan runs in the morning — that is the whole point
 
@@ -127,7 +127,7 @@ Rule: NSE index expiry = **Tuesday**; if Tuesday is a trading holiday, expiry mo
 - **BANKNIFTY monthly → 29 Dec 2026** (BankNifty has no weeklies).
 - Confirm both on the NSE option chain before buying.
 
-## Trade rules (index options — BOTH sides, first ORB; added Thu 3 Dec 2026 by [REDACTED])
+## Trade rules (index options — BOTH sides, first ORB; added Thu 3 Dec 2026 by the owner)
 
 **Instrument:** index options only. **Long = buy CE. Short = buy PE.** Buying an option both
 ways is allowed — no naked selling, no writing, no futures, no spreads. Long-only is retired.
