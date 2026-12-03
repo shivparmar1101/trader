@@ -1,7 +1,8 @@
-# Kal plan — Fri 27 Nov 2026 (NSE open; US shut for Thanksgiving)
+# Kal plan — Thu 3 Dec 2026 (NSE open; RBI policy Fri 4 Dec)
 
 > Archived: `tomorrow-2026-11-25.md` (Wed 25 Nov plan).
 > Next NSE holiday: **Fri 25 Dec 2026** (Christmas).
+> **Both-side rule added Thu 3 Dec:** buy CE long, buy PE short — see "Trade rules" below.
 
 ---
 
@@ -84,7 +85,9 @@ The goal is **fewer bad entries**, not a smaller loss on a bad one.
 
 ## Account / broker — Angel One SmartAPI connected ✅
 
-- Client **[REDACTED]**. Login needs **password + TOTP**
+- Client code + credentials: **local only** — `trader/state/local-notes.md` and
+  `trader/state/angel.env` (both gitignored, never in this repo, never in chat).
+  Login needs **password + TOTP**
   (the SDK's TOTP-only route is dead: `loginByPassword` is the working one).
 - Credentials: `trader/state/angel.env` — gitignored, never in chat.
   (`ANGEL_CLIENT_CODE`, `ANGEL_API_KEY`, `ANGEL_PASSWORD`, `ANGEL_TOTP_SECRET`;
@@ -120,18 +123,46 @@ Watch band: **25,950–26,000** overhead on Nifty (the exact rejection zone), su
 Rule: NSE index expiry = **Tuesday**; if Tuesday is a trading holiday, expiry moves to the
 **previous trading day**.
 
-- **NIFTY weekly → Tue 1 Dec 2026** (the 24 Nov expiry closed on Mon 23 Nov).
+- **NIFTY weekly → next Tue 8 Dec 2026** (the 1 Dec expiry settled Tue 1 Dec — done).
 - **BANKNIFTY monthly → 29 Dec 2026** (BankNifty has no weeklies).
 - Confirm both on the NSE option chain before buying.
 
-## Trade rules (index options, LONG only, first ORB)
+## Trade rules (index options — BOTH sides, first ORB; added Thu 3 Dec 2026 by [REDACTED])
 
-1. Opening range = **9:15–9:30** (three 5-min bars). The **first** bar that CLOSES above the
-   range high after 09:45 is the entry. No 2nd, 3rd or lunch attempts.
-2. GTT stop + target placed at entry: stop = OR midpoint, target = 2R. Flat 15:15. **1 trade/day.**
-3. BankNifty longs only above **62,000**. ← confirm this level
-4. Max-pain check: no CE if max pain sits 100+ below spot (needs fresh NSE cookies).
-5. Expiries: see above.
+**Instrument:** index options only. **Long = buy CE. Short = buy PE.** Buying an option both
+ways is allowed — no naked selling, no writing, no futures, no spreads. Long-only is retired.
+
+### Shared (both sides)
+1. Opening range = **9:15–9:30** (three 5-min bars).
+2. **First** signal bar only, and only after **09:45**. No 2nd, 3rd or lunch attempts.
+3. GTT stop + target set **before** the buy: stop = OR midpoint, target = **2R**. Flat **15:15**.
+   **1 trade/day** (one side only — if the long fired, no short the same day, and vice versa).
+4. **The stop is never moved further away, never deleted, never widened.** Absolute.
+5. Skip the session when: the signal lands **inside a known resistance/support band** instead of
+   through it · the two indices **diverge** · the move is **headline-driven** (crude, RBI, tariff,
+   FX) rather than breadth · **no follow-through in the first 2 bars**.
+6. **News against the position = exit now**, don't wait for the stop. Say the reason out loud.
+7. Entry window **09:45–12:30** · flat **15:15**, no exceptions, no overnight.
+
+### LONG — buy CE
+- Trigger: a 5-min bar **CLOSES above the OR high** after 09:45.
+- Stop = OR midpoint (below entry) · Target = 2R up.
+- BankNifty longs only **above 62,000**.
+- Max-pain check: no CE if max pain sits **100+ below** spot.
+
+### SHORT — buy PE
+- Trigger: a 5-min bar **CLOSES below the OR low** after 09:45.
+- Stop = OR midpoint (above entry) · Target = 2R down.
+- BankNifty shorts only **below 64,000** (mirror of the long level). ← confirm
+- Max-pain check: no PE if max pain sits **100+ above** spot.
+- Prefer a **fresh breakdown**, not a chase: if the break happened before 09:45 or the index is
+  already 100+ pts / RSI < 30 past the OR low, it is late — skip or wait for the next signal.
+- **Event guard:** no fresh entry in the last hour before a scheduled RBI/Fed decision day if the
+  move is headline-driven (RBI policy = Fri 4 Dec 2026).
+
+### Expiry for the contract
+- **NIFTY weekly → next Tuesday** (8 Dec 2026; the 1 Dec expiry settled Tue 1 Dec).
+- **BANKNIFTY monthly → 29 Dec 2026** (no weeklies). Confirm on the chain before buying.
 
 ## Schedule (all IST)
 

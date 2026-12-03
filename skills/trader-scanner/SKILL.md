@@ -2,17 +2,18 @@
 name: trader-scanner
 description: >-
   Chart Scanner. Scans thousands of charts for setups: opening-range
-  breakouts, flags, oversold bounces. Builds the list of US-listed common
-  stocks, ordinary shares and ADRs from Nasdaq Trader's symbol directories,
-  runs a pre-market scan of daily closes (20-day closing-high breakout, bull
-  flag, reclaimed the 20-day average, oversold, oversold bounce) and an
-  intraday opening-range breakout scan on 5-minute bars, then writes
-  trader/watchlist.json for trader-news and trader-entry. Free Yahoo data,
-  bar by bar. Use when the user says "scan the market", "find me setups",
-  "what is breaking out", "opening range breakouts", "scan for bull flags",
-  "oversold stocks", "pre-market scan", "build my watchlist", "what should I
-  look at today", or at the start of a trading day before /trader-news.
-argument-hint: "[universe | daily | orb] [--at HH:MM]"
+  breakouts, flags, oversold bounces. Builds the symbol universe (US from
+  Nasdaq Trader's directories, or India from NSE's EQUITY_L.csv with
+  --market nse / config market nse), runs a pre-market scan of daily closes
+  (20-day closing-high breakout, bull flag, reclaimed the 20-day average,
+  oversold, oversold bounce) and an intraday opening-range breakout scan on
+  5-minute bars, then writes trader/watchlist.json for trader-news and
+  trader-entry. Free Yahoo data, bar by bar. Use when the user says "scan the
+  market", "find me setups", "what is breaking out", "opening range breakouts",
+  "scan for bull flags", "oversold stocks", "pre-market scan", "build my
+  watchlist", "what should I look at today", "scan Nifty / Bank Nifty / NSE",
+  or at the start of a trading day before /trader-news.
+argument-hint: "[universe | daily | orb] [--market nse] [--at HH:MM]"
 ---
 
 # trader-scanner
@@ -33,22 +34,46 @@ python3 "${CLAUDE_SKILL_DIR}/scan.py" daily --symbols TSLA,NVDA,AMD  # or --watc
 python3 "${CLAUDE_SKILL_DIR}/scan.py" orb                            # after 9:50 AM ET -> trader/watchlist.json
 python3 "${CLAUDE_SKILL_DIR}/scan.py" orb --at 10:15                 # cut the clock at 10:15 AM ET
 python3 "${CLAUDE_SKILL_DIR}/scan.py" orb --watchlist trader/watchlist.json --json
+
+python3 "${CLAUDE_SKILL_DIR}/scan.py" universe --market nse          # -> trader/universe-nse.txt
+python3 "${CLAUDE_SKILL_DIR}/scan.py" daily --market nse             # India: IST clock, Yahoo .NS symbols
+python3 "${CLAUDE_SKILL_DIR}/scan.py" orb --market nse               # after 9:35 AM IST
 ```
 
-Flags: `--min-price 5` and `--min-volume` (daily 1,000,000, orb 0),
+Flags: `--market us|nse` (else `trader/config.json`'s `"market"`, else us),
+`--min-price 5` and `--min-volume` (daily 1,000,000, orb 0),
 `--or-minutes 15`, `--max-confirm 200` (orb stage 2),
-`--now "2026-10-19 10:15"` (New York time) to pin the clock, `--offline PATH`
-to read saved Yahoo files, `--no-write`, `--show N`, `--json`. Exit code 0
-when the scan found something, 1 when it found nothing or could not run (the
-reason is one plain line).
+`--now "2026-10-19 10:15"` (the market's own time) to pin the clock,
+`--offline PATH` to read saved Yahoo files, `--no-write`, `--show N`,
+`--json`. Exit code 0 when the scan found something, 1 when it found nothing
+or could not run (the reason is one plain line).
+
+## India (NSE)
+
+With `--market nse` (or `"market": "nse"` in `trader/config.json`, which is
+the default in this pack) everything switches to the Indian market:
+
+- **clock**: IST, session 9:15-15:30, no DST; NSE holiday calendar; the
+  opening range is 9:15-9:30, so orb works after 9:35 AM IST.
+- **universe**: `universe` downloads NSE's `EQUITY_L.csv` from
+  archives.nseindia.com and keeps the **EQ** series only (2,431 stocks; the
+  BE/BZ trade-to-trade segments are dropped), plus `^NSEI` and `^NSEBANK`.
+  Written to `trader/universe-nse.txt`, so the US list is not clobbered.
+- **symbols**: sent to Yahoo with the `.NS` suffix (RELIANCE -> RELIANCE.NS,
+  M&M -> M%26M.NS URL-encoded); indexes keep the `^` form.
+- **money**: prices print in rupees.
+- indexes skip the volume floor (an index has no share volume).
+
+The setups, the rules and the output file are identical to the US scan.
 
 ## What it reads and writes
 
 | file | what |
 | --- | --- |
-| `trader/universe.txt` | written by `universe`: one `SYMBOL\|Name` a line, read by `daily` and `orb` |
+| `trader/universe.txt` | written by `universe` (us): one `SYMBOL\|Name` a line, read by `daily` and `orb` |
+| `trader/universe-nse.txt` | the same for `--market nse` |
 | `trader/watchlist.json` | written by `daily` and `orb`: `mode`, `as_of`, `universe`, `scanned`, `failed`, `hits[]`. trader-news and trader-entry read `hits[].symbol` |
-| `trader/config.json` | read by `orb`: `no_entries_after` (default 15:30) |
+| `trader/config.json` | read by all: `market`; by `orb`: `no_entries_after` (15:30 us, 12:30 here) |
 
 ## The universe
 

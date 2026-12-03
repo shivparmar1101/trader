@@ -1,46 +1,50 @@
 {
-  "date": "2026-10-29",
-  "now_local": "2026-10-29 10:28",
+  "date": "2026-12-01",
+  "now_local": "2026-12-01 12:41",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "^NSEI",
-      "side": "sell",
+      "symbol": "NIFTY26100CE",
+      "side": "buy",
       "kind": "entry",
-      "amount": "8 shares",
-      "value_usd": 182512.4,
-      "entry_ref": 22814.05,
-      "entry_ref_from": "price",
-      "stop": null,
-      "target": null,
+      "amount": "65 shares",
+      "value_usd": null,
+      "entry_ref": null,
+      "entry_ref_from": null,
+      "stop": 12.75,
+      "target": 25.5,
       "risk_per_share": null,
       "max_loss": null,
       "reward_risk": null,
-      "fingerprint": "1447c331ff1bcddc",
+      "fingerprint": "a389e6ab9ea089e9",
       "verdict": "BLOCK",
       "reasons": [
-        "short: selling more ^NSEI than you hold (0 shares); short selling is off. If you bought it, record the fill first (ticket.py fill)",
-        "size: 182,512.40 is over your 2,850 max order",
-        "stop: no stop. Every entry needs one (\"require_stop\": true): a bracket stop_loss_stop_price, from trader-exit and trader-budget"
+        "asset: NIFTY26100CE does not look like a US stock or ETF ticker; this pack trades stocks and ETFs only",
+        "price: no price for NIFTY26100CE to size a 65-share order; add it to trader/prices.json (trader-alerts: alerts.py quote NIFTY26100CE --write)",
+        "window: no new entries after 12:30 Mumbai (it is 12:41)"
       ],
-      "warnings": [],
+      "warnings": [
+        "send qty as a string (\"65\"), the way place_stock_order types it",
+        "send take_profit_limit_price as a string (\"25.5\"), the way place_stock_order types it",
+        "send stop_loss_stop_price as a string (\"12.75\"), the way place_stock_order types it"
+      ],
       "info": [
-        "today before this: 0 of 1 trades, 0 of 120 daily loss"
+        "today before this: 0 of 1 trades, 0 of 800 daily loss"
       ]
     }
   ],
   "pass": 0,
   "block": 1,
   "warnings": [],
-  "cash_after": 3000.0,
+  "cash_after": 19025.0,
   "today": {
     "orders_placed": 0,
     "entries_placed": 0,
     "loss_at_risk": 0.0,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-10-29T04:51:15Z",
-  "checked_at": "2026-10-29T04:58:01Z",
-  "orders_file": "trader/orders.json"
+  "prices_as_of": "2026-10-29T05:59:12Z",
+  "checked_at": "2026-12-01T07:11:14Z",
+  "orders_file": "C:\\Users\\[REDACTED]\\AppData\\Local\\Temp\\test_order.json"
 }
