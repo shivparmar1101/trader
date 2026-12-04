@@ -89,6 +89,29 @@
       "qty": "65",
       "price": 110.0,
       "plain": "SELL 65 NIFTY23000CE3NOV at 110.00"
+    },
+    {
+      "at": "2026-12-04T11:47:00+05:30",
+      "date": "2026-12-04",
+      "status": "filled",
+      "symbol": "NIFTY08DEC2625750CE",
+      "side": "buy",
+      "qty": "65",
+      "price": 160.4,
+      "plain": "BUY 65 NIFTY08DEC2625750CE at 160.40",
+      "live": true
+    },
+    {
+      "at": "2026-12-04T12:52:00+05:30",
+      "date": "2026-12-04",
+      "status": "filled",
+      "symbol": "NIFTY08DEC2625750CE",
+      "side": "sell",
+      "qty": "65",
+      "price": 133.4,
+      "plain": "SELL 65 NIFTY08DEC2625750CE at 133.40",
+      "live": true,
+      "reason": "stop hit; GTT child order rejected by Angel margin check, manual market exit"
     }
   ]
 }

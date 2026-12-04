@@ -7,3 +7,6 @@ __pycache__/
 
 # local-only notes (client code, personal levels) - never commit
 trader/state/local-notes.md
+
+# live trade records (order ids, account-specific) - never commit
+trader/state/live-trade-*.json

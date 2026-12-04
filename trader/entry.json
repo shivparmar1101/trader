@@ -3,20 +3,20 @@
   "symbol": "^NSEI",
   "setup": "orb",
   "side": "buy",
-  "date": "2026-11-26",
+  "date": "2026-12-04",
   "status": "triggered",
-  "time": "10:30 AM",
-  "bar_start": "10:25",
-  "bar_index": 14,
-  "price": 25906.2,
-  "level": 25876.0,
+  "time": "10:20 AM",
+  "bar_start": "10:15",
+  "bar_index": 12,
+  "price": 25716.75,
+  "level": 25683.85,
   "interval": "5m",
   "opening_range": {
-    "high": 25876.0,
-    "low": 25768.65,
+    "high": 25683.85,
+    "low": 25567.45,
     "minutes": 15
   },
   "source": "yahoo",
-  "checked_at": "2026-11-26T05:01:01Z",
-  "reason": "the 10:25 bar closed above the range high"
+  "checked_at": "2026-12-04T05:43:30Z",
+  "reason": "the 10:15 bar closed above the range high"
 }
