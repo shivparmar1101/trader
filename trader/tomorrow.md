@@ -99,13 +99,13 @@ The goal is **fewer bad entries**, not a smaller loss on a bad one.
 
 ### Limits (config, already sized for 20k)
 
-budget **20,000** · max order **19,000** · min order 300 · **max loss/trade 800** ·
-**daily loss 800** · **1 trade/day** · max 3 orders/day · entries **09:45–12:30** ·
+budget **20,000** · max order **19,000** · min order 300 · **max loss/trade 1,500** ·
+**daily loss 1,500** · **1 trade/day** · max 3 orders/day · entries **09:45–12:30** ·
 flat **15:15** · `paper: true` (Angel has no paper → a real order needs `--live`).
 
 1 lot sizing at these limits (Oct trades used Nifty 65 / BankNifty 30 — re-confirm on the chain):
 - Nifty 1 lot ≈ 65 × ₹150–250 premium = **₹10k–16k** → inside the 19,000 cap.
-- ₹800 max loss ÷ 65 = **₹12** premium stop (Nifty) · ÷ 30 = **₹27** (BankNifty) → tight. **Raise?**
+- ₹1,500 max loss ÷ 65 = **₹23** premium stop (Nifty) · ÷ 30 = **₹50** (BankNifty). Raised 4 Dec.
 
 ## Market context (last: Thu 26 Nov close)
 
@@ -179,7 +179,7 @@ ways is allowed — no naked selling, no writing, no futures, no spreads. Long-o
 ## Open decisions — answer before 09:15
 
 1. **₹20,000 in Angel?** (it showed ₹0 on Tue 24 Nov)
-2. **Max loss ₹800 → raise to ₹1,500?** (800 = ₹12 stop on a Nifty lot, very tight)
+2. ~~Max loss ₹800 → raise to ₹1,500?~~ **DONE Fri 4 Dec: 1,500 / 1,500** (was ₹12 stop on a Nifty lot, very tight)
 3. **BankNifty level 62,000** ok?
 4. `paper: true` stays until the first order — Angel has no paper account, every order is real.
 5. **`pct` for the adverse alerts** — 0.5% down, or tighter?
