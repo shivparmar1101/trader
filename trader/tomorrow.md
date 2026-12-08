@@ -3,6 +3,8 @@
 > Archived: `tomorrow-2026-11-25.md` (Wed 25 Nov plan).
 > Next NSE holiday: **Fri 25 Dec 2026** (Christmas).
 > **Both-side rule added Thu 3 Dec:** buy CE long, buy PE short — see "Trade rules" below.
+> **Window rule changed Tue 8 Dec:** entries **09:45–15:15** on non-expiry days, still
+> **09:45–12:30** on expiry days. First-ORB-only unchanged.
 
 ---
 
@@ -131,7 +133,8 @@ The goal is **fewer bad entries**, not a smaller loss on a bad one.
 - **A stop is never moved further away, never deleted, never quietly widened.** The target is
   never pulled closer to "make it work". This is the one rule that protects the account, and it
   is absolute.
-- Trade only the **first ORB**, only inside the window (**09:45–12:30**). No 2nd, 3rd or lunch
+- Trade only the **first ORB**, only inside the window (**09:45–15:15** on non-expiry
+  days; **09:45–12:30** on expiry days — see rule change Tue 8 Dec below). No 2nd, 3rd or lunch
   attempts.
 - **Skip the session** when any of these is true:
   - the trigger would land **inside a known resistance band** instead of through it
@@ -163,7 +166,8 @@ The goal is **fewer bad entries**, not a smaller loss on a bad one.
 ### Limits (config, already sized for 20k)
 
 budget **20,000** · max order **19,000** · min order 300 · **max loss/trade 1,500** ·
-**daily loss 1,500** · **1 trade/day** · max 3 orders/day · entries **09:45–12:30** ·
+**daily loss 1,500** · **1 trade/day** · max 3 orders/day · entries **09:45–15:15**
+(non-expiry days; expiry days **09:45–12:30**) ·
 flat **15:15** · `paper: true` (Angel has no paper → a real order needs `--live`).
 
 1 lot sizing at these limits (Oct trades used Nifty 65 / BankNifty 30 — re-confirm on the chain):
@@ -210,7 +214,11 @@ ways is allowed — no naked selling, no writing, no futures, no spreads. Long-o
    through it · the two indices **diverge** · the move is **headline-driven** (crude, RBI, tariff,
    FX) rather than breadth · **no follow-through in the first 2 bars**.
 6. **News against the position = exit now**, don't wait for the stop. Say the reason out loud.
-7. Entry window **09:45–12:30** · flat **15:15**, no exceptions, no overnight.
+7. Entry window **09:45–15:15** on non-expiry days, **09:45–12:30** on expiry days
+   (NIFTY weekly expiry day + monthly expiry days). Flat **15:15**, no exceptions, no overnight.
+   **Rule change Tue 8 Dec (owner):** the 12:30 cutoff used to be every day; it now applies
+   only on expiry days. First-ORB-only and "enter on the trigger bar or the one right after"
+   are unchanged — a late first signal is still a late trade, window or not.
 
 ### LONG — buy CE
 - Trigger: a 5-min bar **CLOSES above the OR high** after 09:45.
@@ -239,9 +247,9 @@ ways is allowed — no naked selling, no writing, no futures, no spreads. Long-o
 | ~09:00 | overnight news: US close, GIFT Nifty, crude, USDINR |
 | 09:15 | NSE opens → `entry.py check ^NSEI` + `entry.py check ^NSEBANK` |
 | 09:15 | refresh NSE cookies (`premium_watch.py` needs them) |
-| 09:45–12:30 | entry window |
+| 09:45–15:15 | entry window (**expiry days: closes 12:30**) |
 | on trigger | size by hand (config limits) → `/trader-risk` on the ticket → **your yes** → `placeOrder` with `variety: NORMAL` → **immediately** place `variety: STOPLOSS` exit order + 2R limit target (0.05-rounded) → verify both in the order book |
-| 12:30 | **entry window closes** — no new positions after this, ever |
+| 12:30 | **entry window closes on expiry days** — non-expiry days it runs to 15:15 |
 | any time | adverse news → **exit now**, say the reason out loud |
 | 15:15 | flat, no exceptions |
 
